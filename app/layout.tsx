@@ -12,7 +12,8 @@ import { asset } from '../lib/paths';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
-const ogImage = asset('/og.png');
+const shareImage = { path: '/og.png', width: 1200, height: 630 };
+const ogImage = asset(shareImage.path);
 const description = site.description || business.introduction;
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     siteName: business.name,
     title: business.name,
     description,
-    images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — ${business.tagline}` }],
+    images: [{ url: ogImage, width: shareImage.width, height: shareImage.height, alt: business.name }],
   },
   twitter: {
     card: 'summary_large_image',

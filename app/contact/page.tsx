@@ -32,7 +32,7 @@ export default function ContactPage() {
         guidanceHeading="What to include"
         formHeading="Send an enquiry"
         fallbackHeading="Write to us directly"
-        fallbackCopy="The online enquiry form isn’t connected on this copy yet. Email the studio or call during opening hours, and we’ll reply to confirm a time."
+        fallbackCopy="The online enquiry form isn’t connected on this copy yet. Email the studio and we’ll reply to confirm a time."
         replyReminder="Every message is an enquiry. We’ll reply by email to confirm a time and a guide price."
       />
     </>

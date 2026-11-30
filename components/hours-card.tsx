@@ -7,7 +7,7 @@ import { site } from '../lib/site';
 
 /**
  * Full weekly hours table that always renders statically and highlights today's row in the browser
- * using the studio's America/Chicago time zone (refreshed every minute).
+ * using the studio's configured time zone (refreshed every minute).
  */
 export function WeeklyHoursTable({
   hours = business.hours,
@@ -19,8 +19,7 @@ export function WeeklyHoursTable({
   const [today, setToday] = useState<Day | null>(null);
 
   useEffect(() => {
-    const zone = site.timeZone || business.timeZone;
-    const update = () => setToday(openingStatus(hours, zone).today);
+    const update = () => setToday(openingStatus(hours, site.timeZone).today);
     update();
     const timer = setInterval(update, 60_000);
     return () => clearInterval(timer);

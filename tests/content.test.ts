@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { aftercareGuides, validateAftercare } from '../content/aftercare.ts';
-import { business } from '../content/business.ts';
+import { business, headline } from '../content/business.ts';
 import {
   featuredDesigns,
   filterLookbook,
@@ -18,11 +18,11 @@ import { featuredShade, heroPhoto, heroPhotoFor, shadeById, shades, validateShad
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'wordmark', 'tagline', 'introduction', 'email', 'phone', 'landmark', 'timeZone'] as const) {
+  for (const key of ['name', 'introduction', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(business.address.full.trim(), 'business.address.full: required');
+  assert.ok(headline.trim(), 'headline: required');
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
   assert.ok(business.enquiries.usefulToInclude.length >= 4, 'business.enquiries.usefulToInclude: include guidance');
@@ -36,10 +36,14 @@ test('NailSalon structured data derives from content and escapes inline JSON-LD'
   assert.equal(schema['@type'], 'NailSalon');
   assert.equal(schema.name, business.name);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
+  assert.equal(schema.telephone, business.phone || undefined);
+  assert.equal(schema.slogan, headline);
   assert.equal(schema.priceRange, '$$');
-  assert.equal(schema.address.streetAddress, business.address.street);
-  assert.equal(schema.openingHoursSpecification.length, 6);
+  assert.equal(schema.address?.streetAddress, business.address?.street);
+  const openDays = business.hours.filter(day => day.opens);
+  assert.deepEqual(schema.openingHoursSpecification?.map(({ dayOfWeek, opens, closes }) => ({
+    day: dayOfWeek.split('/').at(-1), opens, closes,
+  })), openDays.length ? openDays : undefined);
 
   const dangerous = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(dangerous);

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, openingStatus, validateHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, openingStatus, parseOpeningHours, validateHours } from '../lib/hours.ts';
 
-const zone = business.timeZone; // America/Chicago
-const at = (isoUtc: string, tz = zone) => openingLabel(business.hours, tz, new Date(isoUtc));
+const zone = 'America/Chicago';
+const hours = parseOpeningHours('Tu-We 10:00–19:00; Th 10:00–20:00; Fr 10:00–19:00; Sa 09:00–17:00; Su 11:00–16:00');
+const at = (isoUtc: string, tz = zone) => openingLabel(hours, tz, new Date(isoUtc));
 
 test('Tuesday boundaries: inclusive open at 10:00, exclusive close at 19:00 (America/Chicago CST UTC-6)', () => {
   // 2026-11-17 is Tuesday in CST (UTC-6)
@@ -23,7 +23,7 @@ test('Thursday late close at 20:00 (America/Chicago)', () => {
 test('Monday closed and Sunday 11:00–16:00 wrap cleanly to Tuesday 10:00 am', () => {
   // 2026-11-16 is Monday in CST (UTC-6)
   assert.equal(at('2026-11-16T18:00:00Z'), 'Opens Tuesday at 10:00 am');
-  assert.equal(openingStatus(business.hours, zone, new Date('2026-11-16T18:00:00Z')).today, 'Monday');
+  assert.equal(openingStatus(hours, zone, new Date('2026-11-16T18:00:00Z')).today, 'Monday');
 
   // 2026-11-15 is Sunday in CST (UTC-6): 11:00 = 17:00Z, 16:00 = 22:00Z
   assert.equal(at('2026-11-15T16:59:00Z'), 'Opens today at 11:00 am');
@@ -53,16 +53,16 @@ test('missing or invalid zones stay neutral and invalid intervals name the weekd
   assert.equal(at('2026-11-17T16:00:00Z', 'Mars/Base'), 'See our hours');
   assert.equal(openingLabel(DAYS.map(day => ({ day })), 'UTC'), 'See our hours');
 
-  assert.doesNotThrow(() => validateHours(business.hours));
+  assert.doesNotThrow(() => validateHours(hours));
   for (const opens of ['24:00', '9:00', '20:00']) {
     assert.throws(
-      () => validateHours(business.hours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),
+      () => validateHours(hours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),
       /Tuesday/,
     );
   }
-  assert.throws(() => validateHours(business.hours.slice(1)), /Monday/);
+  assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(
-    () => validateHours(business.hours.map(x => (x.day === 'Thursday' ? { ...x, closes: undefined } : x))),
+    () => validateHours(hours.map(x => (x.day === 'Thursday' ? { ...x, closes: undefined } : x))),
     /Thursday/,
   );
 });

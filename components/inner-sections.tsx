@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { aftercareGuides, careDonts, careDos, first24HoursChecklist } from '../content/aftercare';
-import { business } from '../content/business';
+import { business, emailHref, mapAddress, phoneHref } from '../content/business';
 import { formatDuration, formatPrice, servicesByCategory, type ServiceCategory } from '../content/menu';
 import { shadeById } from '../content/shades';
 import { mapDirectionsUrl } from '../lib/maps';
@@ -318,8 +318,6 @@ export function ContactLayout({
   fallbackCopy: ReactNode;
   replyReminder: ReactNode;
 }) {
-  const directionsUrl = mapDirectionsUrl(business.directionsQuery);
-
   return (
     <div className="wrap grid items-start gap-14 py-16 sm:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
       <aside aria-label="Studio contact details and enquiry guide" className="space-y-12">
@@ -340,36 +338,40 @@ export function ContactLayout({
           <h2 className="font-display text-3xl text-ink">Reach the studio directly</h2>
           <div className="mt-5 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
-              <a className="text-link wrap-anywhere text-lg" href={`mailto:${business.email}`}>
+              <a className="text-link wrap-anywhere text-lg" href={emailHref}>
                 {business.email}
               </a>
               <CopyEmail email={business.email} />
             </div>
             {business.phone ? (
               <p>
-                <a className="text-link tabular text-lg" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
+                <a className="text-link tabular text-lg" href={phoneHref}>
                   {business.phone}
                 </a>
               </p>
             ) : null}
-            <div className="pt-2 text-muted">
-              <p className="text-ink">{business.address.full}</p>
-              <p>{business.landmark}</p>
-              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="text-link mt-1 inline-block text-sm">
-                Get directions on Google Maps
-              </a>
-            </div>
+            {business.address && (
+              <div className="pt-2 text-muted">
+                <p className="text-ink">{business.address.full}</p>
+                {business.landmark && <p>{business.landmark}</p>}
+                <a href={mapDirectionsUrl(mapAddress)} target="_blank" rel="noopener noreferrer" className="text-link mt-1 inline-block text-sm">
+                  Get directions on Google Maps
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-strong pb-3">
-            <h2 className="font-display text-3xl text-ink">Studio hours</h2>
-            <OpenBadge hours={business.hours} />
+        {business.hours.length > 0 && (
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-strong pb-3">
+              <h2 className="font-display text-3xl text-ink">Studio hours</h2>
+              <OpenBadge hours={business.hours} />
+            </div>
+            <WeeklyHoursTable hours={business.hours} compact />
+            <TimeZoneNote />
           </div>
-          <WeeklyHoursTable hours={business.hours} compact />
-          <TimeZoneNote />
-        </div>
+        )}
       </aside>
 
       <section aria-label="Appointment enquiry form" className="rounded-3xl bg-surface p-6 shadow-[0_30px_60px_-40px_var(--art-shadow)] sm:p-10">
@@ -384,11 +386,11 @@ export function ContactLayout({
               <h3 className="font-display text-2xl text-ink">{fallbackHeading}</h3>
               <p className="mt-2 leading-relaxed text-muted">{fallbackCopy}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href={`mailto:${business.email}`} className="button">
+                <a href={emailHref} className="button wrap-anywhere">
                   Email {business.email}
                 </a>
                 {business.phone ? (
-                  <a href={`tel:${business.phone.replace(/[^\d+]/g, '')}`} className="button button-quiet tabular">
+                  <a href={phoneHref} className="button button-quiet tabular">
                     Call {business.phone}
                   </a>
                 ) : null}

@@ -8,6 +8,7 @@ import {
   PolishRack,
   ShadeOfTheMonth,
 } from '../components/home-sections';
+import { headline, introduction } from '../content/business';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
@@ -19,11 +20,8 @@ export default function HomePage() {
   return (
     <>
       <HomeHero>
-        <HomeHero.Heading>Ten tiny canvases. Endless colour.</HomeHero.Heading>
-        <HomeHero.Subcopy>
-          Gel, BIAB and classic manicures, unhurried pedicures and hand-painted nail art on South
-          Congress. Bring a picture, or let us choose the shade.
-        </HomeHero.Subcopy>
+        <HomeHero.Heading>{headline}</HomeHero.Heading>
+        <HomeHero.Subcopy>{introduction}</HomeHero.Subcopy>
         <HomeHero.Actions primary="Ask about an appointment" secondary="See the menu" />
         <HomeHero.Status />
       </HomeHero>

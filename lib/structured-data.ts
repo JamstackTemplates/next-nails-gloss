@@ -1,5 +1,6 @@
-import { business } from '../content/business.ts';
+import { business, headline } from '../content/business.ts';
 import { absoluteUrl } from './paths.ts';
+import { site } from './site.ts';
 
 /** NailSalon schema derived from content/business.ts. */
 export function businessStructuredData() {
@@ -17,20 +18,21 @@ export function businessStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'NailSalon',
     name: business.name,
-    description: business.introduction,
+    description: site.description || business.introduction,
+    slogan: headline,
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
     priceRange: business.priceRange,
-    address: {
+    ...(business.address ? { address: {
       '@type': 'PostalAddress',
       streetAddress: business.address.street,
       addressLocality: business.address.city,
-      addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
+      ...(business.address.region ? { addressRegion: business.address.region } : {}),
+      ...(business.address.postalCode ? { postalCode: business.address.postalCode } : {}),
       addressCountry: business.address.country,
-    },
-    openingHoursSpecification,
+    } } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
   };
 }
 

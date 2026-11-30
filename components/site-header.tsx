@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { business } from '../content/business';
+import { business, wordmark } from '../content/business';
 import { BottleThemeToggle } from './bottle-theme-toggle';
 import { SiteLink } from './site-link';
 
@@ -31,12 +31,13 @@ export function SiteHeader() {
       <div className="wrap flex min-h-[4.25rem] items-center justify-between gap-3">
         <SiteLink
           href="/"
-          className="font-display text-[1.6rem] leading-none tracking-[-0.03em] text-ink no-underline hover:no-underline sm:text-[1.85rem]"
+          aria-label={business.name + " — Home"}
+          className="min-w-0 wrap-anywhere font-display text-[1.6rem] leading-none tracking-[-0.03em] text-ink no-underline hover:no-underline sm:text-[1.85rem]"
         >
-          <span className="italic">{business.wordmark}</span>
+          <span className="italic">{wordmark}</span>
         </SiteLink>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <nav aria-label="Primary" className="flex items-center">
             <button
               type="button"

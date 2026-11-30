@@ -1,0 +1,28 @@
+{
+  "domain": "elanandbloom.example",
+  "values": {
+    "name": "Élan & Bloom Nail Studio",
+    "description": "An Exeter nail studio for fresh colour, detailed designs and nail care. Browse the service menu and gallery, then get in touch to arrange your next set.",
+    "headline": "A fresh set in your favourite shade",
+    "introduction": "From a sheer wash of colour to a playful set of painted tips, we make space for the details you love. Come with a reference or choose at the table.",
+    "email": "hello@elanandbloom.example",
+    "phone": "+44 1632 960 484",
+    "address": {
+      "streetAddress": "28 Queen Street, Suite 4",
+      "addressLocality": "Exeter",
+      "addressRegion": "Devon",
+      "postalCode": "EX1 1BP",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:30–16:30",
+      "tuesday": "09:30–16:30",
+      "wednesday": "12:00–20:30",
+      "thursday": "12:00–20:30",
+      "friday": "09:00–17:30",
+      "saturday": "",
+      "sunday": ""
+    },
+    "timeZone": "Europe/London"
+  }
+}

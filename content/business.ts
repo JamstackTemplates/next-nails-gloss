@@ -1,86 +1,32 @@
-import type { OpeningHours } from '../lib/hours.ts';
+import { parseOpeningHours } from '../lib/hours.ts';
+import { site } from '../lib/site.ts';
 
-export interface BusinessAddress {
-  /** Street line, e.g. "1406 South Congress Avenue". */
-  street: string;
-  /** City name. */
-  city: string;
-  /** Two-letter state or region code. */
-  region: string;
-  /** Postal/ZIP code. */
-  postalCode: string;
-  /** Two-letter ISO country code. */
-  country: string;
-  /** Single-line formatted address displayed on the site. */
-  full: string;
-}
+export const headline: string = "Ten tiny canvases. Endless colour.";
+export const introduction: string = "Gel, BIAB and classic manicures, unhurried pedicures and hand-painted nail art on South Congress. Bring a picture, or let us choose the shade.";
+export const publicEmail: string = "hello@glossypetal.example";
+export const publicPhone: string = "(512) 555-0148";
+export const openingSchedule: string = "Tu-We 10:00–19:00; Th 10:00–20:00; Fr 10:00–19:00; Sa 09:00–17:00; Su 11:00–16:00";
 
-export interface Business {
-  /** Public studio name; also update site.config.json's name when renaming. */
-  name: string;
-  /** Compact wordmark shown in the header. */
-  wordmark: string;
-  /** Short headline for the home page and social card. */
-  tagline: string;
-  /** Plain-text summary used as fallback metadata and schema description. */
-  introduction: string;
-  /** Public email address, always visible alongside or instead of the hosted form. */
-  email: string;
-  /** Public studio telephone number; blank hides phone links. */
-  phone: string;
-  /** Studio street address and structured postal fields for schema.org. */
-  address: BusinessAddress;
-  /** Plain-English landmark note shown beside the address. */
-  landmark: string;
-  /** Search/destination query passed to Google Maps direction links. */
-  directionsQuery: string;
-  /** Seven weekly opening-hours entries (Monday through Sunday, no overnight spans). */
-  hours: OpeningHours[];
-  /** IANA time zone for opening hours; keep in sync with site.config.json `timeZone`. */
-  timeZone: string;
-  /** Currency symbol & schema.org priceRange indicator. */
-  priceRange: string;
-  /** Contact page guidance; the hosted form supports name, email and message only. */
-  enquiries: {
-    /** Contact page heading. */
-    title: string;
-    /** Intro copy framing requests as enquiries, never confirmed bookings. */
-    introduction: string;
-    /** Short notice explaining how appointments are arranged by reply. */
-    replyNote: string;
-    /** Suggestions for what visitors should write in their message (not form inputs). */
-    usefulToInclude: string[];
-  };
-}
+// One line each for street, locality, region, postcode and country code.
+export const postalAddress: string = "1406 South Congress Avenue\nAustin\nTX\n78704\nUS";
 
-export const business: Business = {
-  name: 'Glossy Petal Nail Studio',
-  wordmark: 'Glossy Petal',
-  tagline: 'Ten tiny canvases. Endless colour.',
-  introduction:
-    'Gel, BIAB and classic manicures, pampering pedicures and hand-painted nail art on South Congress. Bring a picture, or let us pick the shade.',
-  email: 'hello@glossypetal.example',
-  phone: '(512) 555-0148',
-  address: {
-    street: '1406 South Congress Avenue',
-    city: 'Austin',
-    region: 'TX',
-    postalCode: '78704',
-    country: 'US',
-    full: '1406 South Congress Avenue, Austin, TX 78704',
-  },
-  landmark: 'A short stroll south of the Congress Avenue Bridge.',
-  directionsQuery: '1406 South Congress Avenue, Austin, TX 78704',
-  hours: [
-    { day: 'Monday' },
-    { day: 'Tuesday', opens: '10:00', closes: '19:00' },
-    { day: 'Wednesday', opens: '10:00', closes: '19:00' },
-    { day: 'Thursday', opens: '10:00', closes: '20:00' },
-    { day: 'Friday', opens: '10:00', closes: '19:00' },
-    { day: 'Saturday', opens: '09:00', closes: '17:00' },
-    { day: 'Sunday', opens: '11:00', closes: '16:00' },
-  ],
-  timeZone: 'America/Chicago',
+const [street, city, region, postalCode, country] = postalAddress.split('\n');
+const locality = [city, [region, postalCode].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+const full = [street, locality].filter(Boolean).join(', ');
+
+export const mapAddress = [full, country].filter(Boolean).join(', ');
+export const emailHref = 'mailto:' + publicEmail;
+export const phoneHref = 'tel:' + publicPhone.replace(/[^\d+]/g, '');
+export const wordmark = site.name.replace(/\s+Nail Studio$/i, '');
+
+export const business = {
+  name: site.name,
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
+  address: postalAddress ? { street, city, region, postalCode, country, full } : null,
+  landmark: "A short stroll south of the Congress Avenue Bridge.",
+  hours: parseOpeningHours(openingSchedule),
   priceRange: '$$',
   enquiries: {
     title: 'Ask about an appointment',

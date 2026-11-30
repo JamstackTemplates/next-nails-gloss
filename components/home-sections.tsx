@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { business } from '../content/business';
+import { business, emailHref, mapAddress, phoneHref } from '../content/business';
 import { featuredDesigns } from '../content/lookbook';
 import { categoryFromPrice, type ServiceCategory } from '../content/menu';
 import { featuredShade, heroPhotoFor, shadeById, shades } from '../content/shades';
@@ -12,6 +12,7 @@ import { WeeklyHoursTable } from './hours-card';
 import { OpenBadge } from './open-badge';
 import { PressOnCard } from './press-on-card';
 import { SiteLink } from './site-link';
+import { studioPostalAddress } from './studio-details';
 import { TimeZoneNote } from './time-zone-note';
 
 type ChildrenProps = { children: ReactNode };
@@ -67,7 +68,7 @@ function HomeHeroRoot({ children }: ChildrenProps) {
 }
 
 function HeroHeading({ children }: ChildrenProps) {
-  return <h1 className="display-xl max-w-[11ch] text-ink">{children}</h1>;
+  return <h1 className="display-xl max-w-[11ch] wrap-anywhere text-ink">{children}</h1>;
 }
 
 function HeroSubcopy({ children }: ChildrenProps) {
@@ -88,6 +89,7 @@ function HeroActions({ primary, secondary }: { primary: ReactNode; secondary: Re
 }
 
 function HeroStatus() {
+  if (!business.hours.length) return null;
   return (
     <div className="mt-6">
       <OpenBadge hours={business.hours} />
@@ -344,45 +346,45 @@ export const HowAVisitGoes = Object.assign(HowAVisitGoesRoot, {
    6. FindTheStudio — address set large; hours alongside
    -------------------------------------------------------------------------- */
 export function FindTheStudio({ title, directionsLabel }: { title: ReactNode; directionsLabel: ReactNode }) {
-  const directionsUrl = mapDirectionsUrl(business.directionsQuery);
+  const { address, hours, landmark, phone, email } = business;
+  if (!address && !hours.length) return null;
 
+  const HoursHeading = address ? 'h3' : 'h2';
   return (
     <section>
-      <div className="wrap grid gap-14 py-20 sm:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-        <div>
-          <h2 className="display-lg max-w-[12ch] text-ink">{title}</h2>
-          <address className="mt-10 font-display text-[clamp(1.6rem,2.6vw,2.2rem)] not-italic leading-snug text-ink">
-            {business.address.street}
-            <br />
-            {business.address.city}, {business.address.region} {business.address.postalCode}
-          </address>
-          <p className="mt-3 text-muted">{business.landmark}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="button">
-              {directionsLabel}
-            </a>
-            <a href={`tel:${business.phone.replace(/[^\d+]/g, '')}`} className="button button-quiet tabular">
-              {business.phone}
-            </a>
+      <div className={`wrap grid gap-14 py-20 sm:py-28 lg:gap-20 ${address && hours.length ? 'lg:grid-cols-[1.1fr_0.9fr]' : ''}`}>
+        {address && (
+          <div>
+            <h2 className="display-lg max-w-[12ch] text-ink">{title}</h2>
+            <address className="mt-10 font-display text-[clamp(1.6rem,2.6vw,2.2rem)] not-italic leading-snug text-ink">
+              {studioPostalAddress}
+            </address>
+            {landmark && <p className="mt-3 text-muted">{landmark}</p>}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={mapDirectionsUrl(mapAddress)} target="_blank" rel="noopener noreferrer" className="button">
+                {directionsLabel}
+              </a>
+              {phone && <a href={phoneHref} className="button button-quiet tabular">{phone}</a>}
+            </div>
+            <p className="mt-6 text-sm text-muted">
+              Or write to{' '}
+              <a href={emailHref} className="text-link wrap-anywhere">{email}</a>
+            </p>
           </div>
-          <p className="mt-6 text-sm text-muted">
-            Or write to{' '}
-            <a href={`mailto:${business.email}`} className="text-link">
-              {business.email}
-            </a>
-          </p>
-        </div>
+        )}
 
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-strong pb-4">
-            <h3 className="font-display text-3xl text-ink">Opening hours</h3>
-            <OpenBadge hours={business.hours} />
+        {hours.length > 0 && (
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-strong pb-4">
+              <HoursHeading className="font-display text-3xl text-ink">Opening hours</HoursHeading>
+              <OpenBadge hours={hours} />
+            </div>
+            <div className="mt-2">
+              <WeeklyHoursTable hours={hours} />
+            </div>
+            <TimeZoneNote />
           </div>
-          <div className="mt-2">
-            <WeeklyHoursTable hours={business.hours} />
-          </div>
-          <TimeZoneNote />
-        </div>
+        )}
       </div>
     </section>
   );

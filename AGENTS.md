@@ -23,8 +23,7 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in `site.config.json` and refresh the setup hashes after editing a reviewed file. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -75,7 +74,9 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
 
 ## File ownership (Glossy Petal Nail Studio)
 
-- `content/business.ts`: studio name, wordmark, email, phone, South Congress address, landmark, weekly opening hours, time zone and enquiry copy.
+- `content/business.ts`: bindable headline, introduction, email, phone, address and opening schedule. Also holds landmark and enquiry copy.
+- `site.config.json`: studio name, search description and time zone.
+- `components/studio-details.tsx`: homepage postal address display, projected by setup.
 - `content/menu.ts`: services, categories, prices, durations, availability and `"from"` price helpers.
 - `content/shades.ts`: 12 polish shades, the single `featured` Shade of the Month + story, and `heroPhoto` (which shade the hero photos show).
 - `public/hero-light.webp`, `public/hero-dark.webp`: 4:5 hero photography, one per theme.

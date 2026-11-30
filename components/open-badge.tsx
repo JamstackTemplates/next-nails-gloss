@@ -6,7 +6,7 @@ import { openingStatus, type OpeningHours } from '../lib/hours';
 import { site } from '../lib/site';
 
 /**
- * Browser-computed open-now chip using the studio's IANA time zone (America/Chicago),
+ * Browser-computed open-now chip using the studio's configured time zone,
  * refreshed every minute. Renders neutral "See our hours" without JavaScript.
  */
 export function OpenBadge({
@@ -23,9 +23,8 @@ export function OpenBadge({
   });
 
   useEffect(() => {
-    const zone = site.timeZone || business.timeZone;
     const update = () => {
-      const next = openingStatus(hours, zone);
+      const next = openingStatus(hours, site.timeZone);
       setStatus({ open: next.open, label: next.label, hydrated: true });
     };
     update();

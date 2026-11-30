@@ -38,7 +38,7 @@ npm start -- --base /preview --port 3000
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Studio name, wordmark, email, phone, South Congress address, landmark, weekly opening hours, `America/Chicago` time zone and enquiry guidance |
+| `content/business.ts` | Homepage headline and introduction, email, phone, studio address, opening schedule and enquiry guidance |
 | `content/menu.ts` | Service prices (`priceUsd`), durations (`durationMinutes`), `available` flags (false shows "Taking a break" and excludes from Home "from" prices) and `popular` badges |
 | `content/shades.ts` | The 12-shade polish rack (`hex`, `family`, `finish`) and the single `featured: true` Shade of the Month + `story` |
 | `content/lookbook.ts` | The 14 SVG nail-art designs (`shape`, five-nail pattern specs, `technique` service link, `family`, `featured` picks for Home) |
@@ -55,7 +55,8 @@ npm start -- --base /preview --port 3000
 - **Replace the hero photos**: Save new 4:5 portrait shots (1200×1500 WebP) of a hand wearing one shade over `public/hero-light.webp` (rose-nude backdrop) and `public/hero-dark.webp` (black-cherry backdrop), then set `heroPhoto.shadeId` and `heroPhoto.alt` in `content/shades.ts`. CSS shows the photo matching the active light/dark theme.
 - **Pause a service or update prices**: Edit `available: false` or `priceUsd` in `content/menu.ts`. Unavailable items show `"Taking a break"` on `/menu/` and are excluded from Home's `"from $X"` bottle labels.
 - **Swap featured lookbook sets**: Keep exactly six designs marked `featured: true` in `content/lookbook.ts`.
-- **Update opening hours**: Edit the seven weekday entries in `content/business.ts` (same-day `HH:MM` intervals only; overnight spans fail validation).
+- **Update studio details**: Set the name, search description and time zone in `site.config.json`. In `content/business.ts`, keep the address in five lines for street, locality, region, postcode and country code. Preserve empty lines for an omitted region or postcode. When editing the address manually, update the homepage postal lines in `components/studio-details.tsx` as well. Portal setup updates both.
+- **Update opening hours**: Edit `openingSchedule` in `content/business.ts` using local 24-hour intervals such as `Tu-We 10:00–19:00; Th 10:00–20:00`. Omit closed days. Leave the phone, address or schedule empty to hide that detail.
 
 ## Typography & licences
 

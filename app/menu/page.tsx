@@ -8,7 +8,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Menu & Prices',
   description:
-    'Manicures, spa pedicures, hand-painted nail art and gentle soak-offs at Glossy Petal Nail Studio on South Congress.',
+    'Manicures, spa pedicures, hand-painted nail art and gentle soak-offs.',
   alternates: { canonical: absoluteUrl('/menu/') },
 };
 
@@ -38,7 +38,7 @@ export default function MenuPage() {
         id="pedicures"
         category="pedicures"
         title="Pedicures"
-        intro="Warm soaks, an unhurried foot massage and glossy toes that last through Austin sandal season."
+        intro="Warm soaks, an unhurried foot massage and a glossy finish for sandal season."
         tinted
       />
 
